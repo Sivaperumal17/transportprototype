@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TN-SMART Transit — Smart Mobility Allocation &amp; Route Tracking</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-in">
+    <div class="brand">
+      <div class="mk">TN</div>
+      <div><b>TN-SMART Transit</b><span>Smart Mobility Allocation &amp; Route Tracking</span></div>
+    </div>
+    <nav class="navg">
+      <span class="lbl">Commuter app</span>
+      <a href="#/home">Home</a><a href="#/live">Live</a><a href="#/plan">Plan</a>
+      <a href="#/pass">Pass</a><a href="#/report">Report</a>
+    </nav>
+    <nav class="navg">
+      <span class="lbl">Command centre</span>
+      <a href="#/cc">State</a><a href="#/allocate">Allocation</a><a href="#/depot">Depot</a>
+      <a href="#/pdm">Maintenance</a><a href="#/headway">Headway</a><a href="#/impact">Impact</a>
+    </nav>
+    <div class="gov">Prototype for the Transport Department<br>Government of Tamil Nadu</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============================ 1. HOME ============================ -->
+<section id="home" class="page">
+  <div class="pgh">
+    <div class="ta">அருகிலுள்ள நிறுத்தங்கள்</div>
+    <h1>Commuter app — nearby stops and live arrivals</h1>
+    <p>Every bus reports its position through its AIS-140 device. The app converts those positions into
+       an arrival time and a crowding level for each stop, so a passenger knows whether to wait or walk.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>9:41</span><span>TN-SMART &nbsp; 5G &nbsp; 82%</span></div>
+      <div class="apph">
+        <div class="ta">அருகிலுள்ள நிறுத்தங்கள்</div>
+        <div class="en">Good morning — stops near Anna Nagar West, Chennai</div>
+      </div>
+      <div class="body">
+        <div class="srch">Search a route, stop or destination</div>
+        <div class="alert"><b>Service alert:</b> Route 47D diverted at Kilpauk until 11:00 for
+          water-main work. Use 47A or 47B.</div>
+
+        <div class="stop">
+          <div class="hd"><span class="nm">Anna Nagar West Depot</span><span class="ds">120 m</span></div>
+          <div class="row"><span class="rb">21G</span>
+            <span class="dest">Broadway<span>via Aminjikarai, Chetpet</span></span>
+            <span class="chip c-g">Seats free</span>
+            <span class="eta">3 min<small>10:04</small></span></div>
+          <div class="row"><span class="rb b">47A</span>
+            <span class="dest">Vadapalani<span>via Kilpauk, Choolaimedu</span></span>
+            <span class="chip c-a">Standing</span>
+            <span class="eta">7 min<small>10:08</small></span></div>
+          <div class="row"><span class="rb">570</span>
+            <span class="dest">Siruseri SIPCOT<span>via Guindy, Thiruvanmiyur</span></span>
+            <span class="chip c-r">Full</span>
+            <span class="eta">9 min<small>10:10</small></span></div>
+        </div>
+
+        <div class="stop">
+          <div class="hd"><span class="nm">Thirumangalam Junction</span><span class="ds">450 m</span></div>
+          <div class="row"><span class="rb">M1</span>
+            <span class="dest">Metro feeder — Thirumangalam Metro<span>every 8 min</span></span>
+            <span class="chip c-g">Seats free</span>
+            <span class="eta">2 min<small>10:03</small></span></div>
+          <div class="row"><span class="rb b">29C</span>
+            <span class="dest">Perambur<span>via Purasawalkam</span></span>
+            <span class="chip c-a">Standing</span>
+            <span class="eta">6 min<small>10:07</small></span></div>
+          <div class="row"><span class="rb">5C</span>
+            <span class="dest">Central<span>via Anna Nagar Tower</span></span>
+            <span class="chip c-n">No data</span>
+            <span class="eta">12 min<small>10:13</small></span></div>
+        </div>
+      </div>
+      <nav class="tabbar">
+        <a href="#/home" class="on"><span class="ic">◉</span>Nearby</a>
+        <a href="#/live"><span class="ic">▤</span>Live</a>
+        <a href="#/plan"><span class="ic">◈</span>Plan</a>
+        <a href="#/pass"><span class="ic">▣</span>Pass</a>
+        <a href="#/report"><span class="ic">✎</span>Report</a>
+      </nav>
+    </div></div>
+    <div class="side">
+      <h3>What the commuter gets</h3>
+      <ul>
+        <li><b>Real arrival times, not timetables.</b> Predictions come from the bus's own GPS trail
+            and today's running speeds, refreshed every five seconds.</li>
+        <li><b>Crowding before boarding.</b> Ticketing-machine counts and passenger-load sensors
+            produce a simple three-level signal, so a commuter can choose the bus behind.</li>
+        <li><b>Honest gaps.</b> Where a bus has no live feed the app says "no data" and falls back to
+            the schedule instead of inventing a number.</li>
+        <li><b>Tamil first.</b> Every label, alert and notification is bilingual, with Tamil as the
+            default for state-wide rollout.</li>
+        <li><b>Works on a low-end phone.</b> Under 3 MB, functions on 3G, and the ten nearest stops
+            are cached for offline use.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 2. LIVE ============================ -->
+<section id="live" class="page hide">
+  <div class="pgh">
+    <div class="ta">நேரடி கண்காணிப்பு — வழி 570</div>
+    <h1>Live route tracking, with spacing made visible</h1>
+    <p>The same screen that helps a passenger also exposes the state's biggest reliability problem:
+       buses arriving in convoys with long gaps behind them.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>9:41</span><span>TN-SMART &nbsp; 5G &nbsp; 82%</span></div>
+      <div class="apph">
+        <div class="ta">வழி 570 — பிராட்வே to சிருசேரி</div>
+        <div class="en">Route 570 &middot; Broadway to Siruseri SIPCOT &middot; 3 buses running</div>
+      </div>
+      <div class="body">
+        <div class="warn"><b>Gap of 21 minutes</b> detected between bus TN 01 N 4471 and the bus behind.
+          Two buses are 3 minutes apart near Guindy.</div>
+        <div class="ladder">
+          <div class="lst done"><div class="n">Broadway</div><div class="t">Departed 09:12 and 09:15</div></div>
+          <div class="lst done"><div class="n">Parrys Corner</div><div class="t">Departed 09:21</div></div>
+          <div class="lst"><div class="n">Guindy Industrial Estate</div>
+            <div class="t">Two buses here — 3 min apart</div>
+            <div class="busdot bun">TN 01 N 4471 &middot; Full</div>
+            <div class="busdot bun">TN 01 N 4498 &middot; Seats free</div></div>
+          <div class="lst"><div class="n">Thiruvanmiyur</div>
+            <div class="t">Holding 40 s to even out spacing</div>
+            <div class="busdot">TN 01 N 4382 &middot; Standing</div></div>
+          <div class="lst"><div class="n">Sholinganallur</div><div class="t">Next arrival 09:58</div></div>
+          <div class="lst"><div class="n">Siruseri SIPCOT</div><div class="t">Next arrival 10:14</div></div>
+        </div>
+        <div class="ok">Control room instruction issued: hold TN 01 N 4382 at Thiruvanmiyur for
+          40 seconds. Cap is 90 seconds so no passenger on board is materially delayed.</div>
+      </div>
+      <nav class="tabbar">
+        <a href="#/home"><span class="ic">◉</span>Nearby</a>
+        <a href="#/live" class="on"><span class="ic">▤</span>Live</a>
+        <a href="#/plan"><span class="ic">◈</span>Plan</a>
+        <a href="#/pass"><span class="ic">▣</span>Pass</a>
+        <a href="#/report"><span class="ic">✎</span>Report</a>
+      </nav>
+    </div></div>
+    <div class="side">
+      <h3>Why this screen matters to the department</h3>
+      <ul>
+        <li><b>Bunching is measurable.</b> Chennai commuters have reported six 29C buses passing
+            Purasawalkam within five minutes, on a fleet already fitted with GPS. The data existed;
+            nothing acted on it.</li>
+        <li><b>Holding is nearly free.</b> Evening out spacing needs no new bus and no new depot —
+            only an instruction to a driver, capped so no on-board passenger is penalised.</li>
+        <li><b>Passengers see the fix happening.</b> Publishing the holding instruction turns an
+            invisible control action into visible competence.</li>
+        <li><b>It feeds the allocation engine.</b> Persistent bunching on a corridor is evidence that
+            the corridor is over-supplied at that hour, not that it needs more buses.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 3. PLAN ============================ -->
+<section id="plan" class="page hide">
+  <div class="pgh">
+    <div class="ta">பயண திட்டம்</div>
+    <h1>Journey planner with predicted crowding and honest fares</h1>
+    <p>Options are ranked on total door-to-door time, then annotated with the crowding a passenger
+       should expect on each leg and what the journey actually costs them.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>9:41</span><span>TN-SMART &nbsp; 5G &nbsp; 82%</span></div>
+      <div class="apph">
+        <div class="ta">தாம்பரம் → வேளச்சேரி</div>
+        <div class="en">Tambaram to Velachery &middot; leaving now &middot; 3 options</div>
+      </div>
+      <div class="body">
+        <div class="opt best">
+          <div class="t"><b>38 min</b><span class="f">Free — Vettri Payanam</span></div>
+          <div class="legs"><span class="badge">Fastest</span><span class="rb b">51M</span>
+            <span class="note" style="font-size:11.5px">direct</span></div>
+          <div class="meta">5 min walk &middot; no transfer &middot; departs 09:44 from Tambaram Bus Stand,
+            platform 3<br>Expected crowding: standing room from Medavakkam onward</div>
+        </div>
+        <div class="opt">
+          <div class="t"><b>41 min</b><span class="f">Rs 12</span></div>
+          <div class="legs"><span class="rb">18E</span><span class="note" style="font-size:11.5px">then</span>
+            <span class="rb b">5E</span></div>
+          <div class="meta">3 min walk &middot; 1 transfer at Medavakkam &middot; departs 09:46<br>
+            Expected crowding: seats available on both legs</div>
+        </div>
+        <div class="opt">
+          <div class="t"><b>46 min</b><span class="f">Rs 10 + Rs 20 metro</span></div>
+          <div class="legs"><span class="rb">M7</span><span class="note" style="font-size:11.5px">feeder + metro</span></div>
+          <div class="meta">8 min walk &middot; 1 transfer at St Thomas Mount &middot; departs 09:49<br>
+            Expected crowding: seats available &middot; step-free throughout</div>
+        </div>
+        <div class="alert"><b>Note:</b> Crowding is a forecast from the last four weeks of ticketing
+          data for this hour and day. It is a guide, not a guarantee.</div>
+      </div>
+      <nav class="tabbar">
+        <a href="#/home"><span class="ic">◉</span>Nearby</a>
+        <a href="#/live"><span class="ic">▤</span>Live</a>
+        <a href="#/plan" class="on"><span class="ic">◈</span>Plan</a>
+        <a href="#/pass"><span class="ic">▣</span>Pass</a>
+        <a href="#/report"><span class="ic">✎</span>Report</a>
+      </nav>
+    </div></div>
+    <div class="side">
+      <h3>Design decisions worth noting</h3>
+      <ul>
+        <li><b>Fare-free journeys are labelled as such.</b> Roughly 64% of passengers travel free;
+            the planner should state that plainly rather than showing a price they will not pay.</li>
+        <li><b>Crowding forecasts carry a caveat.</b> A government app that overstates its own
+            precision loses trust the first time it is wrong.</li>
+        <li><b>Accessibility is a first-class filter.</b> Step-free options are flagged, which matters
+            for the low-floor and electric buses entering the fleet.</li>
+        <li><b>Multimodal from day one.</b> Metro and MTC feeder legs appear in the same result set,
+            which is the point of a single state platform.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4. PASS ============================ -->
+<section id="pass" class="page hide">
+  <div class="pgh">
+    <div class="ta">வெற்றி பயணம் — கட்டணமில்லா பயணச் சீட்டு</div>
+    <h1>Vettri Payanam pass and NCMC ticketing</h1>
+    <p>A zero-value ticket for fare-free passengers is the single highest-value data artefact in the
+       system: it converts an unmeasured entitlement into an anonymous boarding record.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>9:41</span><span>TN-SMART &nbsp; 5G &nbsp; 82%</span></div>
+      <div class="apph">
+        <div class="ta">கட்டணமில்லா பயணம்</div>
+        <div class="en">Fare-free travel pass &middot; valid on 12,341 buses</div>
+      </div>
+      <div class="body">
+        <div class="pass">
+          <div class="ta">வெற்றி பயணம்</div>
+          <div class="en">Vettri Payanam &middot; zero-value ticket</div>
+          <div class="qr" id="qr"></div>
+          <div class="nmrow">
+            <span>Pass holder<b>R. Kalaiselvi</b></span>
+            <span style="text-align:right">Valid until<b>31 Mar 2027</b></span>
+          </div>
+        </div>
+        <div class="kpi2">
+          <div class="b"><div class="v">Rs 888</div><div class="l">saved this month across 74 trips</div></div>
+          <div class="b"><div class="v">74</div><div class="l">trips recorded — each one now counts in planning</div></div>
+        </div>
+        <p class="sect" style="margin-top:14px">Recent trips</p>
+        <div class="card p" style="padding:0">
+          <div class="row" style="padding:10px 12px"><span class="rb">21G</span>
+            <span class="dest">Anna Nagar West to Broadway<span>Today, 08:12</span></span>
+            <span class="chip c-g">Free</span></div>
+          <div class="row" style="padding:10px 12px"><span class="rb b">47A</span>
+            <span class="dest">Broadway to Vadapalani<span>Yesterday, 18:40</span></span>
+            <span class="chip c-g">Free</span></div>
+        </div>
+        <div class="alert" style="margin-top:12px"><b>Privacy:</b> boarding records are
+          pseudonymised. Only aggregate counts by stop, route and hour reach the planning platform.</div>
+      </div>
+      <nav class="tabbar">
+        <a href="#/home"><span class="ic">◉</span>Nearby</a>
+        <a href="#/live"><span class="ic">▤</span>Live</a>
+        <a href="#/plan"><span class="ic">◈</span>Plan</a>
+        <a href="#/pass" class="on"><span class="ic">▣</span>Pass</a>
+        <a href="#/report"><span class="ic">✎</span>Report</a>
+      </nav>
+    </div></div>
+    <div class="side">
+      <h3>Why the zero-value ticket is the keystone</h3>
+      <ul>
+        <li><b>It closes the biggest data hole.</b> Around two-thirds of passengers travel free.
+            Without a zero-value ticket, the busiest journeys in Tamil Nadu are invisible to planners.</li>
+        <li><b>It changes nothing for the passenger.</b> The entitlement, the fare and the eligibility
+            rules stay exactly as they are. Only the counting improves.</li>
+        <li><b>It makes reimbursement auditable.</b> The transfer to the corporations can be settled
+            against recorded boardings rather than estimates.</li>
+        <li><b>It is compliant by design.</b> Pseudonymisation, a Tamil-language notice, a named data
+            protection officer and a published impact assessment, in line with the
+            Digital Personal Data Protection Act, 2023.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5. REPORT ============================ -->
+<section id="report" class="page hide">
+  <div class="pgh">
+    <div class="ta">புகார் அளிக்க — என்ன குறை?</div>
+    <h1>Commuters as demand sensors</h1>
+    <p>Complaints are usually treated as a public-relations cost. Here they are treated as data:
+       a structured report is a georeferenced statement of unmet demand.</p>
+  </div>
+  <div class="stage">
+    <div class="phone"><div class="screen">
+      <div class="sbar"><span>9:41</span><span>TN-SMART &nbsp; 5G &nbsp; 82%</span></div>
+      <div class="apph">
+        <div class="ta">என்ன குறை? புகார் அளிக்க</div>
+        <div class="en">Report a service gap &middot; takes about 20 seconds</div>
+      </div>
+      <div class="body" id="rptBody">
+        <div class="fld"><label>My stop</label>
+          <div class="inp">Poosimalaikuppam, Arani taluk &middot; detected from GPS</div></div>
+        <div class="fld"><label>Route</label>
+          <div class="inp">TNSTC Villupuram &middot; Arani to Poosimalaikuppam</div></div>
+        <div class="fld"><label>What happened?</label>
+          <div class="pills">
+            <span class="pill on" data-p>No bus came</span>
+            <span class="pill" data-p>Too crowded to board</span>
+            <span class="pill" data-p>Bus did not stop</span>
+            <span class="pill" data-p>Waited over 30 minutes</span>
+            <span class="pill" data-p>Last bus too early</span>
+          </div></div>
+        <div class="fld"><label>When</label>
+          <div class="pills">
+            <span class="pill" data-p>Morning peak</span>
+            <span class="pill on" data-p>Evening, after 19:00</span>
+            <span class="pill" data-p>Midday</span>
+          </div></div>
+        <div class="alert"><b>142 reports</b> on this route this week, from 61 people.
+          This stop is currently ranked 4th in TNSTC Villupuram's unmet-demand queue.</div>
+        <button class="btn" id="rptBtn">Submit report</button>
+        <p class="note" style="margin-top:11px;font-size:11px">Reports are aggregated by stop and hour
+          and shown to the depot manager alongside ticketing data. They never identify a driver or
+          conductor by name.</p>
+      </div>
+      <div class="body hide" id="rptDone">
+        <div class="ok" style="margin-top:60px;text-align:center;padding:22px">
+          <div style="font-size:38px;line-height:1;margin-bottom:11px">✓</div>
+          <b style="font-size:15px;display:block;margin-bottom:7px">Report recorded</b>
+          Reference VLP-2026-08-31-0143.<br>
+          This stop now has 143 reports this week and moves to 3rd in the
+          TNSTC Villupuram unmet-demand queue.<br><br>
+          You will be notified if a service is added.
+        </div>
+        <button class="btn gh" id="rptAgain" style="margin-top:14px">Submit another report</button>
+      </div>
+      <nav class="tabbar">
+        <a href="#/home"><span class="ic">◉</span>Nearby</a>
+        <a href="#/live"><span class="ic">▤</span>Live</a>
+        <a href="#/plan"><span class="ic">◈</span>Plan</a>
+        <a href="#/pass"><span class="ic">▣</span>Pass</a>
+        <a href="#/report" class="on"><span class="ic">✎</span>Report</a>
+      </nav>
+    </div></div>
+    <div class="side">
+      <h3>The feature that closes the loop</h3>
+      <ul>
+        <li><b>Ticketing data cannot see suppressed demand.</b> A village with two trips a day
+            generates almost no boardings, so a purely data-driven engine would cut it further.
+            Citizen reports are the corrective signal.</li>
+        <li><b>It gives rural Tamil Nadu a voice in an urban-biased dataset.</b> Only 12 of 63 towns
+            have any city bus service; the places with the least data need the most weight.</li>
+        <li><b>It is a governance instrument.</b> A public unmet-demand queue makes it visible whether
+            a depot acted on 142 reports or ignored them.</li>
+        <li><b>It protects staff.</b> Reports are about services, not individuals, which is essential
+            for union acceptance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6. COMMAND CENTRE ============================ -->
+<section id="cc" class="page hide">
+  <div class="pgh">
+    <div class="ta">மாநில கட்டுப்பாட்டு அறை</div>
+    <h1>State Command Centre — one screen for eight corporations</h1>
+    <p>Live status for 21,527 buses across 313 depots, on the definitions the Ministry of Road
+       Transport and Highways uses, so Tamil Nadu can be compared with any other state.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="l">Buses on road</div><div class="v num">19,842</div>
+      <div class="d up">92.9% of 21,527 held</div></div>
+    <div class="kpi"><div class="l">Occupancy today</div><div class="v num">79.9%</div>
+      <div class="d fl">state definition</div></div>
+    <div class="kpi"><div class="l">Effective km</div><div class="v num">81.0L</div>
+      <div class="d up">+0.4% on last Monday</div></div>
+    <div class="kpi"><div class="l">Dead km share</div><div class="v num">3.9%</div>
+      <div class="d dn">target 3.3%</div></div>
+    <div class="kpi"><div class="l">Breakdowns today</div><div class="v num">41</div>
+      <div class="d up">−7 on 4-week average</div></div>
+    <div class="kpi"><div class="l">Trips cancelled</div><div class="v num">162</div>
+      <div class="d dn">of 3,858 &middot; 686 routes</div></div>
+    <div class="kpi"><div class="l">Cost per km</div><div class="v num">78.81</div>
+      <div class="d dn">revenue Rs 25.97</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div><h2>Corporation status</h2>
+        <div class="sub">Fleet utilisation and occupancy, updated at 09:40</div></div>
+        <div class="ta">போக்குவரத்து கழகங்கள்</div></div>
+      <div class="stus" id="stuGrid"></div>
+      <div class="legend">
+        <span><i style="background:#437A22"></i>On plan</span>
+        <span><i style="background:#FFC553"></i>Watch</span>
+        <span><i style="background:#A84B2F"></i>Intervene</span>
+        <span>Bars show effective km per day over the last 14 days</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>Live exceptions</h2>
+        <div class="sub">Ranked by passengers affected, not by severity of complaint</div></div></div>
+      <div class="cb t0">
+        <table>
+          <tbody>
+            <tr><td><span class="tag t-under">Under-supplied</span></td>
+              <td>Velachery–Tambaram, 08:00–10:00<br>
+                <span class="expl">Occupancy 118% for the fourth consecutive weekday</span></td></tr>
+            <tr><td><span class="tag t-over">Over-supplied</span></td>
+              <td>Route 29C, 11:00–15:00<br>
+                <span class="expl">Average 11 passengers per trip; 4 trips bunched under 3 min</span></td></tr>
+            <tr><td><span class="tag t-under">Crew short</span></td>
+              <td>MTC Ambattur depot<br>
+                <span class="expl">17 services unmanned; 320 statewide today</span></td></tr>
+            <tr><td><span class="tag t-over">Maintenance</span></td>
+              <td>TNSTC Madurai, 6 buses<br>
+                <span class="expl">Air-compressor risk above threshold; workshop slots proposed</span></td></tr>
+            <tr><td><span class="tag t-soc">Social route</span></td>
+              <td>Arani–Poosimalaikuppam<br>
+                <span class="expl">143 citizen reports this week; 2 trips a day</span></td></tr>
+            <tr><td><span class="tag t-bal">Resolved</span></td>
+              <td>Porur–Poonamallee, 18:00–20:00<br>
+                <span class="expl">3 trips added on 24 Aug; occupancy now 91%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Every figure on this screen is derived from data the corporations already generate:
+    AIS-140 vehicle location, electronic ticketing machine transactions, depot maintenance records and
+    crew rosters. The platform's contribution is to put them in one place, on one set of definitions,
+    within one minute of the event.</p>
+</section>
+
+<!-- ============================ 7. ALLOCATE ============================ -->
+<section id="allocate" class="page hide">
+  <div class="pgh">
+    <div class="ta">ஒதுக்கீடு — பரிந்துரைகள்</div>
+    <h1>Allocation engine — the recommendation, the evidence, the decision</h1>
+    <p>The optimiser never moves a bus. It proposes a change, shows the measured demand behind it and
+       the projected effect, and records who approved or rejected it. Human-in-the-loop by design.</p>
+  </div>
+
+  <div class="card pA" style="margin-bottom:16px">
+    <div class="strip">
+      <div>Trips retimed<b class="num">214</b></div>
+      <div>Trips withdrawn<b class="num">68</b></div>
+      <div>Trips added<b class="num">91</b></div>
+      <div>Net dead km<b class="num">−1,340</b></div>
+      <div>Villages disconnected<b class="num">0</b></div>
+      <div>Plan status<b id="planStat">7 of 10 pending</b></div>
+    </div>
+    <div class="cb t0" style="overflow-x:auto">
+      <table id="allocTable">
+        <thead><tr>
+          <th>Route</th><th>Corporation</th><th class="r">Buses /<br>trips</th>
+          <th class="r">Measured<br>boardings</th><th class="r">Occupancy</th>
+          <th>Verdict</th><th>Recommended action</th><th>Projected effect</th><th>Decision</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid3 pB">
+    <div class="card p">
+      <p class="sect">How the verdict is reached</p>
+      <p style="font-size:12.5px;line-height:1.6;color:var(--txt)">Boardings by stop and hour are
+        estimated from ticketing records and zero-value tickets, expanded to origin–destination flows
+        by trip-chaining. A route-hour is over-supplied when the 85th-percentile load stays below
+        45% of seated capacity for four consecutive weekdays, and under-supplied when it exceeds
+        100% of seated capacity for the same period.</p>
+    </div>
+    <div class="card p">
+      <p class="sect">What is protected</p>
+      <p style="font-size:12.5px;line-height:1.6;color:var(--txt)">Any route that is the only service
+        to a habitation, the only service in a time band, or a school or hospital connection is
+        flagged as a social-obligation route. The engine may retime it but can never propose
+        withdrawal. That rule is a configuration the department owns, not a model output.</p>
+    </div>
+    <div class="card p">
+      <p class="sect">Why approval is mandatory</p>
+      <p style="font-size:12.5px;line-height:1.6;color:var(--txt)">Every recommendation carries a
+        plan-diff and an audit trail. A depot manager can reject with a reason, and repeated rejections
+        of the same kind become a signal that the model is missing a constraint. This is how the
+        system earns the trust of depot staff and unions rather than fighting them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 8. DEPOT ============================ -->
+<section id="depot" class="page hide">
+  <div class="pgh">
+    <div class="ta">பணிமனை நாள் திட்டம்</div>
+    <h1>Depot day plan — TNSTC Coimbatore, Ukkadam depot</h1>
+    <p>Vehicle scheduling is where money is actually saved. Re-blocking the same trips onto fewer
+       buses with less dead running is arithmetic, not politics.</p>
+  </div>
+
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="ch"><div><h2>Vehicle blocks, 04:00 to 23:00</h2>
+        <div class="sub">Optimised plan for Monday, 31 August 2026 &middot; 8 of 81 buses shown</div></div></div>
+      <div class="cb">
+        <div class="gt" id="gantt"></div>
+        <div class="legend" style="padding:12px 0 0">
+          <span><i style="background:#20808D"></i>Revenue trip</span>
+          <span><i style="background:#A84B2F"></i>Dead running</span>
+          <span><i style="background:#C9C7C1"></i>Layover or break</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>Before and after</h2>
+        <div class="sub">Same trips, same service level, same crew agreement</div></div></div>
+      <div class="cb">
+        <table>
+          <thead><tr><th>Measure</th><th class="r">Current</th><th class="r">Optimised</th><th class="r">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Dead kilometres per day</td><td class="r num">412</td><td class="r num">351</td>
+              <td class="r gain">−61</td></tr>
+            <tr><td>Buses required at peak</td><td class="r num">84</td><td class="r num">81</td>
+              <td class="r gain">−3</td></tr>
+            <tr><td>Spare buses available</td><td class="r num">6</td><td class="r num">9</td>
+              <td class="r gain">+3</td></tr>
+            <tr><td>Crew duties</td><td class="r num">168</td><td class="r num">164</td>
+              <td class="r gain">−4</td></tr>
+            <tr><td>Duties over 8 hours</td><td class="r num">21</td><td class="r num">11</td>
+              <td class="r gain">−10</td></tr>
+            <tr><td>Trips operated</td><td class="r num">1,046</td><td class="r num">1,046</td>
+              <td class="r num" style="color:var(--faint)">no change</td></tr>
+          </tbody>
+        </table>
+        <div class="ok" style="margin-top:13px">The three buses released are not surplus. They are
+          proposed for the Arani–Poosimalaikuppam corridor and two other habitations with 140-plus
+          citizen reports this week.</div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Dead kilometres are the empty running between a depot and the start of a trip.
+    Tamil Nadu does not currently publish this figure for any corporation, which is itself a finding:
+    the first task of the platform is to measure it. The values shown here are illustrative of what a
+    single depot's plan looks like once it is measured.</p>
+</section>
+
+<!-- ============================ 9. PDM ============================ -->
+<section id="pdm" class="page hide">
+  <div class="pgh">
+    <div class="ta">முன்கூட்டிய பராமரிப்பு</div>
+    <h1>Predictive maintenance — fix it before it fails on the road</h1>
+    <p>With 52.7% of the fleet beyond its codal life, the question is not whether to service buses but
+       which bus, which component, and in which workshop slot.</p>
+  </div>
+
+  <div class="kpis" style="grid-template-columns:repeat(5,1fr)">
+    <div class="kpi"><div class="l">Buses monitored</div><div class="v num">1,000</div>
+      <div class="d fl">pilot: 4 depots</div></div>
+    <div class="kpi"><div class="l">Flagged this week</div><div class="v num">18</div>
+      <div class="d fl">above action threshold</div></div>
+    <div class="kpi"><div class="l">Confirmed on inspection</div><div class="v num">6</div>
+      <div class="d up">33% precision at this threshold</div></div>
+    <div class="kpi"><div class="l">Road failures avoided</div><div class="v num">6</div>
+      <div class="d up">est. 340 passengers</div></div>
+    <div class="kpi"><div class="l">False alarms</div><div class="v num">12</div>
+      <div class="d dn">cost of one inspection each</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><div><h2>Buses above the action threshold</h2>
+      <div class="sub">Ranked by expected cost of failure, not by probability alone</div></div>
+      <div class="ta">அபாய பட்டியல்</div></div>
+    <div class="cb t0" style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th>Bus</th><th>Depot</th><th class="r">Age</th><th class="r">Km since<br>overhaul</th>
+          <th>Risk</th><th>Component</th><th class="r">Days to<br>failure</th>
+          <th>Evidence</th><th>Proposed slot</th>
+        </tr></thead>
+        <tbody id="pdmBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="foot">Thresholds are set on expected cost, not accuracy. A missed air-compressor failure
+    strands a full bus and costs a recovery vehicle; a false alarm costs one inspection. Published
+    evaluations of comparable deployments report breakdown reductions of roughly 8% to 20% and
+    lubricant savings near 30% on monitored subsystems. Vendor claims of 45% to 73% reduction were
+    excluded from this model as unverifiable.</p>
+</section>
+
+<!-- ============================ 10. HEADWAY ============================ -->
+<section id="headway" class="page hide">
+  <div class="pgh">
+    <div class="ta">நேர இடைவெளி கட்டுப்பாடு — வழி 29C</div>
+    <h1>Real-time headway control on MTC route 29C</h1>
+    <p>Target headway is 6 minutes. Buses are currently 2, 2, 14, 3 and 9 minutes apart. No new bus
+       is needed to fix this — only instructions.</p>
+  </div>
+
+  <div class="card pA" style="margin-bottom:16px">
+    <div class="ch"><div><h2>Corridor view — Broadway to Perambur</h2>
+      <div class="sub" id="hwSub">Live at 09:41 &middot; 6 buses in service &middot; bunching detected at two points</div></div>
+      <button class="btn sm" id="hwBtn">Simulate 30 minutes of control</button></div>
+    <div class="cb">
+      <div class="corr" id="corr"></div>
+      <div class="gaps" id="gaps"></div>
+      <div class="warn" id="hwMsg"><b>Bunching detected.</b> Buses 4471 and 4498 are 2 minutes apart
+        approaching Purasawalkam, with a 14-minute gap behind them. Passengers at Otteri and Perambur
+        will wait more than twice the advertised headway.</div>
+    </div>
+  </div>
+
+  <div class="grid2 pB">
+    <div class="card">
+      <div class="ch"><div><h2>Instructions issued</h2>
+        <div class="sub">Holding is capped at 90 seconds per bus so on-board passengers are not penalised</div></div></div>
+      <div class="cb t0">
+        <table id="hwTable">
+          <thead><tr><th>Bus</th><th>Position</th><th class="r">Gap ahead</th><th>Instruction</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card p">
+      <p class="sect">Evidence base</p>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--txt)">
+        In published simulation, two-way headway control reduced the share of stops experiencing
+        bunching from 16.63% with no control to 0.54%, and cut headway standard deviation from
+        256.6 seconds to 110.3 seconds. In field deployment on a European city network, on-time
+        performance rose from 72% to 84% and headway variability fell from 170 to 124 seconds.
+      </p>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--txt);margin-top:11px">
+        For Tamil Nadu the relevant point is cost. Chennai's buses already carry GPS. The reported
+        instance of six 29C buses passing Purasawalkam within five minutes happened on an instrumented
+        fleet. The missing element is a control loop, not hardware.
+      </p>
+      <p class="sect" style="margin-top:15px">Driver protection</p>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--txt)">
+        Instructions are advisory, capped, logged and never used for disciplinary action. Holding time
+        counts as running time for duty purposes. These terms are a precondition for union agreement
+        and are treated here as part of the design, not an afterthought.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 11. IMPACT ============================ -->
+<section id="impact" class="page hide">
+  <div class="pgh">
+    <div class="ta">தாக்கம் கண்காணிப்பு</div>
+    <h1>Impact tracker — what was promised against what was delivered</h1>
+    <p>The platform publishes its own performance. If a lever does not deliver, that is visible on
+       this screen before it is visible in an audit report.</p>
+  </div>
+
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card p"><div class="big"><div class="v">Rs 411–887 cr</div>
+      <div class="l">Modelled recurring benefit each year, once all four phases are live</div></div></div>
+    <div class="card p"><div class="big"><div class="v">Rs 300 cr</div>
+      <div class="l">One-time platform cost, within the Rs 300 crore already scoped under KfW Phase 3</div></div></div>
+    <div class="card p"><div class="big"><div class="v">~9 months</div>
+      <div class="l">Payback at the midpoint, against Rs 60 crore a year of running cost</div></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="ch"><div><h2>Levers, target and progress</h2>
+        <div class="sub">Month 14 of 36 &middot; Phase 2 in four cities</div></div></div>
+      <div class="cb" id="levers"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><h2>Benefit build-up by phase</h2>
+        <div class="sub">Conservative estimate, Rs crore a year</div></div></div>
+      <div class="cb">
+        <table>
+          <thead><tr><th>Phase</th><th>Months</th><th class="r">Cumulative<br>benefit</th><th class="r">Cumulative<br>cost</th></tr></thead>
+          <tbody>
+            <tr><td>Phase 0 — Foundation</td><td class="num">0–6</td><td class="r num">0</td><td class="r num">72</td></tr>
+            <tr><td>Phase 1 — Visible wins</td><td class="num">6–12</td><td class="r num">96</td><td class="r num">148</td></tr>
+            <tr><td>Phase 2 — Allocation engine</td><td class="num">12–24</td><td class="r num">288</td><td class="r num">236</td></tr>
+            <tr><td>Phase 3 — Statewide</td><td class="num">24–36</td><td class="r num">411</td><td class="r num">300</td></tr>
+            <tr><td><b>Steady state, year 4 onward</b></td><td class="num">36+</td>
+              <td class="r num"><b>411–887</b></td><td class="r num"><b>60 / yr</b></td></tr>
+          </tbody>
+        </table>
+        <div class="alert" style="margin-top:13px"><b>What this does not claim.</b> The platform does
+          not close the Rs 52.84 per kilometre gap between cost and revenue. That gap is a fare and
+          subsidy question. What the platform does is stop the state paying for kilometres that carry
+          no one, and start putting buses where people are actually waiting.</div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Every range on this screen is traceable to a published evaluation or to a Tamil Nadu
+    government document, applied to the state's own published volumes: 21,527 buses, 81 lakh effective
+    kilometres a day, 2.05 crore daily passengers, Rs 5,200 crore of annual diesel and Rs 7,852 crore
+    of operating revenue. No figure originates from a vendor projection.</p>
+</section>
+
+</main>
+<script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
